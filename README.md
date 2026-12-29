@@ -49,13 +49,14 @@ Edit only [`config.js`](config.js) to manage:
 | Brand | Item | Status |
 | :--- | :--- | :--- |
 | **Kezoi Stays** | Official logo (`kezoi-stays-logo.svg`) | Retrieved from `kezoistays.com` header vector |
-| **Kezoi Stays** | Hero photo (`kezoi-stays-hero.webp`) | Retrieved & WebP-optimized from `kezoistays.com` |
+| **Kezoi Stays** | Hero photo (`kezoi-stays-hero.webp`) | Manikonda Home Stay cover photo from `kezoistays.com` (WebP) |
 | **Kezoi Stays** | Google Review URL | Configured (`https://g.page/r/CexVw-9H9AZyEBM/review`) |
 | **Kezoi Stays** | Instagram, LinkedIn, YouTube, WhatsApp, X, Google, Reddit | Verified from `kezoistays.com` |
 | **Kezoi Stays** | Facebook URL | **Pending** (not listed on `kezoistays.com`) |
 | **Mavio Global** | Official logo (`mavio-global-logo.svg`) | Retrieved from `mavioglobal.com/assets/logo-mavio-C3ezoLze.svg` |
 | **Mavio Global** | Hero photo (`mavio-global-hero.webp`) | Retrieved & WebP-optimized from `mavioglobal.com` S3 |
-| **Mavio Global** | Google Review URL | **Pending** (not listed on `mavioglobal.com`) |
+| **Mavio Global** | Certificates (`assets/certs/*.webp`) | 6 original emblems retrieved from `mavioglobal.com` (APEDA, MPEDA, Spices Board, FSSAI, IEC·DGFT, GST) |
+| **Mavio Global** | Google Review URL | Configured (`https://g.page/r/CXb3mBI1g4dcEBM/review`) |
 | **Mavio Global** | Instagram, Facebook, LinkedIn, YouTube, WhatsApp, X, Google Maps | Verified from `mavioglobal.com` |
 | **Mavio Global** | Reddit URL | **Pending** (not listed on `mavioglobal.com`) |
 

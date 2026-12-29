@@ -36,7 +36,7 @@
 
   /* Layout Metrics */
   --container-max: 78rem;
-  --header-height: 3.35rem;
+  --header-height: 3.85rem;
   --pad-inline: clamp(1.125rem, 4.2vw, 3.25rem);
   --band-pad-block: clamp(2.75rem, 6vw, 4.75rem);
   --target-size: 46px;
@@ -180,25 +180,48 @@
   .hub-nav {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.4rem;
+  }
+
+  .hub-nav__divider {
+    inline-size: 1px;
+    block-size: 18px;
+    background-color: rgba(255, 255, 255, 0.2);
+    flex: none;
   }
 
   .hub-nav__link {
     display: inline-flex;
     align-items: center;
-    min-block-size: 36px;
-    padding-inline: 0.85rem;
-    border-radius: 999px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--color-ink-secondary);
-    white-space: nowrap;
-    transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    justify-content: center;
+    min-block-size: 40px;
+    padding-block: 0.35rem;
+    padding-inline: 0.75rem;
+    border-radius: 10px;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      opacity var(--dur) var(--ease-out);
   }
 
   .hub-nav__link:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: var(--color-ink-primary);
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .hub-nav__logo {
+    display: block;
+    inline-size: auto;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .hub-nav__logo--kezoi {
+    block-size: clamp(22px, 2.8vw, 27px);
+  }
+
+  .hub-nav__logo--mavio {
+    block-size: clamp(27px, 3.4vw, 33px);
   }
 
   /* Brand Bands — Editorial Two-Section Architecture */
@@ -221,8 +244,9 @@
   .brand-band--kezoi {
     --accent: var(--color-kezoi-accent);
     --accent-rule: var(--color-kezoi-rule);
-    --frame-overlay-1: rgba(16, 62, 53, 0.18);
-    --frame-overlay-2: rgba(9, 38, 32, 0.72);
+    --frame-overlay-1: rgba(16, 62, 53, 0.08);
+    --frame-overlay-2: rgba(9, 38, 32, 0.42);
+    --media-position: 50% 60%;
     background-color: var(--color-kezoi);
   }
 
@@ -280,6 +304,7 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+    object-position: var(--media-position, 50% 50%);
     transition: transform 600ms var(--ease-out);
   }
 
@@ -378,22 +403,104 @@
     font-weight: 400;
   }
 
-  /* Factual Editorial Highlight Strip */
-  .brand-highlights {
+  /* Round Highlight / Official Certificate Medallions */
+  .brand-badges {
+    inline-size: 100%;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.7rem;
   }
 
-  .brand-highlights li {
-    padding: 0.35rem 0.78rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--color-ink-secondary);
-    background-color: rgba(255, 255, 255, 0.065);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    line-height: 1.3;
+  .brand-badges__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .badge-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.95rem 0.75rem;
+    inline-size: 100%;
+  }
+
+  .brand-badges--kezoi .badge-list {
+    max-inline-size: 31rem;
+  }
+
+  .badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.42rem;
+    min-inline-size: 0;
+  }
+
+  .badge-item__circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border-radius: 50%;
+    background-color: var(--color-surface-white);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+  }
+
+  .brand-badges--kezoi .badge-item__circle {
+    inline-size: 56px;
+    block-size: 56px;
+    background-color: #F2F7F5;
+    border: 1.5px solid rgba(199, 223, 216, 0.65);
+  }
+
+  .brand-badges--cert .badge-item__circle {
+    inline-size: 64px;
+    block-size: 64px;
+    padding: 5px;
+    border: 1.5px solid rgba(215, 184, 106, 0.62);
+  }
+
+  .badge-item:hover .badge-item__circle {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .badge-item__icon {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .brand-badges--kezoi .badge-item__icon {
+    inline-size: 25px;
+    block-size: 25px;
+  }
+
+  .brand-badges--cert .badge-item__icon {
+    mix-blend-mode: multiply;
+  }
+
+  .badge-item__label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .badge-item__sub {
+    font-size: 0.66rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-ink-muted);
   }
 
   /* Primary Actions Row */
@@ -695,6 +802,13 @@
     padding: 0 !important;
     border: 0 !important;
     white-space: nowrap !important;
+  }
+}
+
+/* Equal 6-column row for certificates above narrow mobile */
+@media (min-width: 620px) {
+  .badge-list--certs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

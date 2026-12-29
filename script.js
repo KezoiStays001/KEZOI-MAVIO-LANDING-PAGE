@@ -137,18 +137,65 @@
       descEl.textContent = company.description;
     }
 
-    // Highlights
+    // Round Highlight / Certificate Badges
+    const highlightsBlock = sectionEl.querySelector('[data-role="highlights-block"]');
+    const highlightsLabel = sectionEl.querySelector('[data-role="highlights-label"]');
     const highlightsEl = sectionEl.querySelector('[data-role="highlights"]');
+    if (highlightsLabel && company.highlightsLabel) {
+      highlightsLabel.textContent = company.highlightsLabel;
+    }
     if (highlightsEl && Array.isArray(company.highlights)) {
       const frag = document.createDocumentFragment();
       for (const item of company.highlights) {
         if (!item) continue;
         const li = document.createElement("li");
-        li.textContent = item;
+        li.className = "badge-item";
+
+        if (typeof item === "string") {
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "badge-item__label";
+          labelSpan.textContent = item;
+          li.appendChild(labelSpan);
+        } else {
+          if (item.title) li.title = item.title;
+
+          if (item.icon) {
+            const circle = document.createElement("span");
+            circle.className = "badge-item__circle";
+
+            const icon = document.createElement("img");
+            icon.className = "badge-item__icon";
+            icon.src = item.icon;
+            icon.alt = item.title || item.label || "";
+            icon.width = 40;
+            icon.height = 40;
+            circle.appendChild(icon);
+            li.appendChild(circle);
+          }
+
+          if (item.label) {
+            const labelSpan = document.createElement("span");
+            labelSpan.className = "badge-item__label";
+            labelSpan.textContent = item.label;
+            li.appendChild(labelSpan);
+          }
+
+          if (item.sublabel) {
+            const subSpan = document.createElement("span");
+            subSpan.className = "badge-item__sub";
+            subSpan.textContent = item.sublabel;
+            li.appendChild(subSpan);
+          }
+        }
+
         frag.appendChild(li);
       }
       highlightsEl.replaceChildren(frag);
-      highlightsEl.hidden = highlightsEl.childElementCount === 0;
+      if (highlightsBlock) {
+        highlightsBlock.hidden = highlightsEl.childElementCount === 0;
+      } else {
+        highlightsEl.hidden = highlightsEl.childElementCount === 0;
+      }
     }
 
     // Website Link
@@ -220,6 +267,17 @@
       const key = section.getAttribute("data-company");
       if (key && config.companies[key]) {
         renderCompany(section, config.companies[key], platforms, showUnconfigured);
+      }
+    }
+
+    const navLogos = document.querySelectorAll("[data-nav-logo]");
+    for (const img of navLogos) {
+      const key = img.getAttribute("data-nav-logo");
+      const logo = key && config.companies[key] && config.companies[key].logo;
+      if (logo && logo.src) {
+        img.src = logo.src;
+        if (logo.width) img.width = logo.width;
+        if (logo.height) img.height = logo.height;
       }
     }
 

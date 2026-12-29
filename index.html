@@ -20,8 +20,27 @@
     <div class="hub-bar__inner">
       <span class="hub-bar__title">Official Brand Hub</span>
       <nav aria-label="Brand sections" class="hub-nav">
-        <a href="#kezoi-stays" class="hub-nav__link">Kezoi Stays</a>
-        <a href="#mavio-global" class="hub-nav__link">Mavio Global</a>
+        <a href="#kezoi-stays" class="hub-nav__link" aria-label="Jump to Kezoi Stays">
+          <img
+            class="hub-nav__logo hub-nav__logo--kezoi"
+            data-nav-logo="kezoiStays"
+            src="assets/logos/kezoi-stays-logo.svg"
+            alt=""
+            width="806"
+            height="200"
+          >
+        </a>
+        <span class="hub-nav__divider" aria-hidden="true"></span>
+        <a href="#mavio-global" class="hub-nav__link" aria-label="Jump to Mavio Global">
+          <img
+            class="hub-nav__logo hub-nav__logo--mavio"
+            data-nav-logo="mavioGlobal"
+            src="assets/logos/mavio-global-logo.svg"
+            alt=""
+            width="1080"
+            height="360"
+          >
+        </a>
       </nav>
     </div>
   </header>
@@ -64,11 +83,10 @@
             Fully furnished service apartments and private homes across Gachibowli, the Financial District, and Manikonda — designed for restful short- and long-term stays with full kitchens, high-speed Wi&#8209;Fi, and direct booking.
           </p>
 
-          <ul class="brand-highlights" role="list" aria-label="Kezoi Stays highlights" data-role="highlights">
-            <li>Gachibowli &middot; Financial District &middot; Manikonda</li>
-            <li>Entire Private Homes</li>
-            <li>Short &amp; Extended Stays</li>
-          </ul>
+          <div class="brand-badges brand-badges--kezoi" data-role="highlights-block">
+            <span class="brand-badges__label" data-role="highlights-label">Stay Highlights</span>
+            <ul class="badge-list" role="list" aria-label="Kezoi Stays highlights" data-role="highlights"></ul>
+          </div>
 
           <div class="brand-actions" data-role="actions">
             <a
@@ -123,14 +141,14 @@
               class="brand-media__img"
               data-role="hero-img"
               src="assets/images/kezoi-stays-hero.webp"
-              alt="Warm twilight architectural facade of a Kezoi Stays private residence with glowing pendant lanterns"
-              width="1576"
-              height="998"
+              alt="Furnished living room of The Luxe 3BHK Manikonda Home Stay featuring a deep blue sectional sofa, cove lighting, and modern wall art"
+              width="1200"
+              height="1600"
               fetchpriority="high"
             >
             <div class="brand-media__overlay" aria-hidden="true"></div>
           </div>
-          <figcaption class="brand-media__caption" data-role="hero-caption">Private Homes &middot; Evening Ambience</figcaption>
+          <figcaption class="brand-media__caption" data-role="hero-caption">The Luxe 3BHK &middot; Manikonda Home Stay</figcaption>
         </figure>
       </div>
     </section>
@@ -170,11 +188,10 @@
             India's B2B procurement and digital export platform connecting verified domestic producers with global buyers — managing sourcing, quality assurance, export documentation, and international logistics end to end.
           </p>
 
-          <ul class="brand-highlights" role="list" aria-label="Mavio Global highlights" data-role="highlights">
-            <li>Agri Commodities &amp; Spices</li>
-            <li>MPEDA Certified Seafood</li>
-            <li>Industrial Chemicals</li>
-          </ul>
+          <div class="brand-badges brand-badges--cert" data-role="highlights-block">
+            <span class="brand-badges__label" data-role="highlights-label">Accreditations &amp; Certifications</span>
+            <ul class="badge-list badge-list--certs" role="list" aria-label="Mavio Global accreditations and certifications" data-role="highlights"></ul>
+          </div>
 
           <div class="brand-actions" data-role="actions">
             <a
@@ -191,10 +208,9 @@
             <a
               class="btn btn--review"
               data-role="review-link"
-              href=""
+              href="https://g.page/r/CXb3mBI1g4dcEBM/review"
               target="_blank"
               rel="noopener noreferrer"
-              hidden
             >
               <img class="btn__google-mark" src="assets/icons/google-g.svg" alt="" width="20" height="20">
               <span class="btn__review-copy">

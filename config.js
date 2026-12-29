@@ -30,17 +30,34 @@ window.BRAND_HUB_CONFIG = {
       },
       heroImage: {
         src: "assets/images/kezoi-stays-hero.webp",
-        alt: "Warm twilight architectural facade of a Kezoi Stays private residence with glowing pendant lanterns",
-        caption: "Private Homes · Evening Ambience",
-        width: 1576,
-        height: 998
+        alt: "Furnished living room of The Luxe 3BHK Manikonda Home Stay featuring a deep blue sectional sofa, cove lighting, and modern wall art",
+        caption: "The Luxe 3BHK · Manikonda Home Stay",
+        width: 1200,
+        height: 1600
       },
       description:
         "Fully furnished service apartments and private homes across Gachibowli, the Financial District, and Manikonda — designed for restful short- and long-term stays with full kitchens, high-speed Wi\u2011Fi, and direct booking.",
+      highlightsLabel: "Stay Highlights",
+      highlightsStyle: "kezoi",
       highlights: [
-        "Gachibowli · Financial District · Manikonda",
-        "Entire Private Homes",
-        "Short & Extended Stays"
+        {
+          icon: "assets/icons/kezoi-location.svg",
+          label: "Prime Areas",
+          sublabel: "Gachibowli · FD · Manikonda",
+          title: "Locations in Gachibowli, Financial District, and Manikonda"
+        },
+        {
+          icon: "assets/icons/kezoi-home.svg",
+          label: "Entire Homes",
+          sublabel: "Private, unshared",
+          title: "Entire Private Homes — never shared with other guests"
+        },
+        {
+          icon: "assets/icons/kezoi-calendar.svg",
+          label: "Flexible Stays",
+          sublabel: "Short & extended",
+          title: "Suitable for short-term and extended stays"
+        }
       ],
       websiteUrl: "https://www.kezoistays.com/",
       websiteLabel: "Visit kezoistays.com",
@@ -79,14 +96,43 @@ window.BRAND_HUB_CONFIG = {
       },
       description:
         "India's B2B procurement and digital export platform connecting verified domestic producers with global buyers — managing sourcing, quality assurance, export documentation, and international logistics end to end.",
+      highlightsLabel: "Accreditations & Certifications",
+      highlightsStyle: "cert",
       highlights: [
-        "Agri Commodities & Spices",
-        "MPEDA Certified Seafood",
-        "Industrial Chemicals"
+        {
+          icon: "assets/certs/apeda.webp",
+          label: "APEDA",
+          title: "APEDA Registered — Agricultural & Processed Food Products Export Development Authority"
+        },
+        {
+          icon: "assets/certs/mpeda.webp",
+          label: "MPEDA",
+          title: "MPEDA Registered — Marine Products Export Development Authority"
+        },
+        {
+          icon: "assets/certs/spices-board.webp",
+          label: "Spices Board",
+          title: "Spices Board India — Ministry of Commerce & Industry"
+        },
+        {
+          icon: "assets/certs/fssai.webp",
+          label: "FSSAI",
+          title: "FSSAI Licensed — Food Safety and Standards Authority of India"
+        },
+        {
+          icon: "assets/certs/iec-dgft.webp",
+          label: "IEC · DGFT",
+          title: "IEC / DGFT — Directorate General of Foreign Trade"
+        },
+        {
+          icon: "assets/certs/gst.webp",
+          label: "GST",
+          title: "GST Registered — Goods and Services Tax Compliance"
+        }
       ],
       websiteUrl: "https://www.mavioglobal.com/",
       websiteLabel: "Visit mavioglobal.com",
-      googleReviewUrl: "", // Provide Mavio Global's official Google Review URL here
+      googleReviewUrl: "https://g.page/r/CXb3mBI1g4dcEBM/review",
       googleReviewLabel: "Review on Google",
       socials: {
         instagram: "https://www.instagram.com/mavioglobal",
