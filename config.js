@@ -149,6 +149,14 @@ window.BRAND_HUB_CONFIG = {
   },
 
   /**
+   * Bottom Google Form button (leave url empty to hide the section).
+   */
+  googleForm: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfjBJOYo0EnGxcJ4R4rpjwO9NC8O3TGG5DHN6Qu2IGlMaJwJQ/viewform",
+    label: "Open Google Form"
+  },
+
+  /**
    * Local official brand icon registry (assets/icons/).
    */
   socialPlatforms: [

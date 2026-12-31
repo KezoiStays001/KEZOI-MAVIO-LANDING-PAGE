@@ -281,6 +281,23 @@
       }
     }
 
+    // Bottom Google Form button
+    const formSection = document.querySelector('[data-role="google-form-section"]');
+    const formLink = document.querySelector('[data-role="google-form-link"]');
+    const formLabel = document.querySelector('[data-role="google-form-label"]');
+    const safeFormUrl = config.googleForm ? getSafeUrl(config.googleForm.url) : "";
+    if (formSection && formLink) {
+      if (safeFormUrl) {
+        formSection.hidden = false;
+        formLink.href = safeFormUrl;
+        const label = (config.googleForm && config.googleForm.label) || "Open Google Form";
+        formLink.setAttribute("aria-label", `${label} (opens in a new tab)`);
+        if (formLabel) formLabel.textContent = label;
+      } else {
+        formSection.hidden = true;
+      }
+    }
+
     const previewNotice = document.getElementById("preview-notice");
     if (previewNotice) {
       previewNotice.hidden = !showUnconfigured;
