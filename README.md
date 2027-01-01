@@ -60,6 +60,7 @@ Edit only [`config.js`](config.js) to manage:
 | **Mavio Global** | Instagram, Facebook, LinkedIn, YouTube, WhatsApp, X, Google Maps | Verified from `mavioglobal.com` |
 | **Mavio Global** | Reddit URL | **Pending** (not listed on `mavioglobal.com`) |
 | **Shared** | Google Form button | Configured (`https://docs.google.com/forms/d/e/1FAIpQLSfjBJOYo0EnGxcJ4R4rpjwO9NC8O3TGG5DHN6Qu2IGlMaJwJQ/viewform`) |
+| **Kezoi Stays** | Sample Reviews (`reviews-data.js`) | 51 segregated reviews across 9 team members with click-to-filter & copy buttons |
 
 ## Local Preview (Port 8125)
 

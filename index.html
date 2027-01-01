@@ -11,6 +11,7 @@
   <link rel="preload" as="image" href="assets/logos/kezoi-stays-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
+  <script src="reviews-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -254,6 +255,41 @@
           </div>
           <figcaption class="brand-media__caption" data-role="hero-caption">Global Export &middot; Sea Logistics</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- 03. Sample Reviews by Team Member -->
+    <section
+      id="sample-reviews"
+      class="reviews-band"
+      data-role="sample-reviews-section"
+      aria-labelledby="sample-reviews-heading"
+    >
+      <div class="reviews-band__inner">
+        <div class="reviews-header">
+          <div class="brand-meta reviews-header__meta">
+            <span class="brand-meta__index">03</span>
+            <span class="brand-meta__sep" aria-hidden="true"></span>
+            <span class="brand-meta__text">Kezoi Stays &middot; Guest Reviews Collection</span>
+          </div>
+          <h2 id="sample-reviews-heading" class="reviews-header__title">Sample Reviews</h2>
+          <p class="reviews-header__subtitle">
+            Select a team member below to view only their allocated reviews.
+          </p>
+        </div>
+
+        <div
+          class="member-selector"
+          role="group"
+          aria-label="Filter sample reviews by team member"
+          data-role="member-selector"
+        ></div>
+
+        <p class="reviews-empty" data-role="reviews-empty">
+          Click any team member&rsquo;s name above to view their allocated reviews.
+        </p>
+
+        <div class="reviews-panel" data-role="reviews-panel" aria-live="polite" hidden></div>
       </div>
     </section>
 

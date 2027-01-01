@@ -298,6 +298,8 @@
       }
     }
 
+    initSampleReviews();
+
     const previewNotice = document.getElementById("preview-notice");
     if (previewNotice) {
       previewNotice.hidden = !showUnconfigured;
@@ -308,4 +310,216 @@
       yearEl.textContent = String(new Date().getFullYear());
     }
   });
+
+  const REVIEW_CATEGORIES = [
+    { key: "main", label: "Main Reviews" },
+    { key: "experience", label: "Experience Reviews" },
+    { key: "normal", label: "Normal Reviews" },
+    { key: "partners", label: "Partners Reviews" }
+  ];
+
+  function countMemberReviews(member) {
+    if (!member || !member.categories) return 0;
+    return REVIEW_CATEGORIES.reduce((total, cat) => {
+      const list = member.categories[cat.key];
+      return total + (Array.isArray(list) ? list.length : 0);
+    }, 0);
+  }
+
+  function copyText(text, btn) {
+    const finish = () => {
+      btn.textContent = "Copied";
+      btn.classList.add("is-copied");
+      window.setTimeout(() => {
+        btn.textContent = "Copy";
+        btn.classList.remove("is-copied");
+      }, 1500);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+    } else {
+      fallbackCopy(text, finish);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onDone();
+    } catch {
+      // ignore if clipboard blocked
+    }
+    document.body.removeChild(ta);
+  }
+
+  function initSampleReviews() {
+    const section = document.querySelector('[data-role="sample-reviews-section"]');
+    const selector = document.querySelector('[data-role="member-selector"]');
+    const emptyEl = document.querySelector('[data-role="reviews-empty"]');
+    const panel = document.querySelector('[data-role="reviews-panel"]');
+    const members = Array.isArray(window.SAMPLE_REVIEWS) ? window.SAMPLE_REVIEWS : [];
+
+    if (!section || !selector || !panel) return;
+    if (members.length === 0) {
+      section.hidden = true;
+      return;
+    }
+
+    let activeName = "";
+
+    function setActive(name) {
+      activeName = activeName === name ? "" : name;
+
+      for (const btn of selector.querySelectorAll(".member-pill")) {
+        const isSelected = btn.dataset.member === activeName;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-pressed", String(isSelected));
+      }
+
+      const selected = members.find((m) => m.name === activeName);
+      if (!selected) {
+        panel.hidden = true;
+        panel.replaceChildren();
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+
+      if (emptyEl) emptyEl.hidden = true;
+      renderMemberReviews(selected);
+      panel.hidden = false;
+    }
+
+    function renderMemberReviews(member) {
+      const frag = document.createDocumentFragment();
+      const total = countMemberReviews(member);
+
+      const topBar = document.createElement("div");
+      topBar.className = "reviews-panel__header";
+
+      const titleGroup = document.createElement("div");
+      titleGroup.className = "reviews-panel__title-group";
+
+      const nameEl = document.createElement("h3");
+      nameEl.className = "reviews-panel__name";
+      nameEl.textContent = member.name;
+
+      const countEl = document.createElement("span");
+      countEl.className = "reviews-panel__count";
+      countEl.textContent = `${total} allocated ${total === 1 ? "review" : "reviews"}`;
+
+      titleGroup.appendChild(nameEl);
+      titleGroup.appendChild(countEl);
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "reviews-panel__close";
+      closeBtn.textContent = "Clear";
+      closeBtn.setAttribute("aria-label", `Clear ${member.name}'s reviews`);
+      closeBtn.addEventListener("click", () => setActive(""));
+
+      topBar.appendChild(titleGroup);
+      topBar.appendChild(closeBtn);
+      frag.appendChild(topBar);
+
+      // Category summary chips
+      const summary = document.createElement("div");
+      summary.className = "reviews-summary";
+      for (const cat of REVIEW_CATEGORIES) {
+        const list = (member.categories && member.categories[cat.key]) || [];
+        if (list.length === 0) continue;
+        const chip = document.createElement("span");
+        chip.className = "reviews-summary__chip";
+        chip.textContent = `${cat.label.replace(" Reviews", "")}: ${list.length}`;
+        summary.appendChild(chip);
+      }
+      frag.appendChild(summary);
+
+      // Render only non-empty categories for this member
+      for (const cat of REVIEW_CATEGORIES) {
+        const list = (member.categories && member.categories[cat.key]) || [];
+        if (list.length === 0) continue;
+
+        const group = document.createElement("div");
+        group.className = "review-group";
+
+        const groupTitle = document.createElement("h4");
+        groupTitle.className = "review-group__title";
+        groupTitle.textContent = cat.label;
+        group.appendChild(groupTitle);
+
+        const grid = document.createElement("div");
+        grid.className = "review-cards";
+
+        for (const rev of list) {
+          const card = document.createElement("article");
+          card.className = "review-card";
+
+          const cardHead = document.createElement("div");
+          cardHead.className = "review-card__head";
+
+          const badge = document.createElement("span");
+          badge.className = "review-card__badge";
+          badge.textContent = `Review ${rev.number}`;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "review-card__copy";
+          copyBtn.textContent = "Copy";
+          copyBtn.setAttribute(
+            "aria-label",
+            `Copy ${member.name}'s ${cat.label.replace(" Reviews", "")} review ${rev.number}`
+          );
+          copyBtn.addEventListener("click", () => copyText(rev.text, copyBtn));
+
+          cardHead.appendChild(badge);
+          cardHead.appendChild(copyBtn);
+
+          const body = document.createElement("p");
+          body.className = "review-card__text";
+          body.textContent = rev.text;
+
+          card.appendChild(cardHead);
+          card.appendChild(body);
+          grid.appendChild(card);
+        }
+
+        group.appendChild(grid);
+        frag.appendChild(group);
+      }
+
+      panel.replaceChildren(frag);
+    }
+
+    const pillsFrag = document.createDocumentFragment();
+    for (const member of members) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "member-pill";
+      btn.dataset.member = member.name;
+      btn.setAttribute("aria-pressed", "false");
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "member-pill__name";
+      nameSpan.textContent = member.name;
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "member-pill__count";
+      countSpan.textContent = String(countMemberReviews(member));
+
+      btn.appendChild(nameSpan);
+      btn.appendChild(countSpan);
+      btn.addEventListener("click", () => setActive(member.name));
+      pillsFrag.appendChild(btn);
+    }
+
+    selector.replaceChildren(pillsFrag);
+  }
 })();
